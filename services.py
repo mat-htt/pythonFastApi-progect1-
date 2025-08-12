@@ -22,6 +22,13 @@ def get_car(id: int, db_session: Session):
     return db_session.query(Car).filter(Car.id == id).first()
 
 
+
+def get_all_cars(db_session: Session):
+    return db_session.query(Car).all()
+
+
+
+
 def update_car(id: int, car_Dto: CarDto, db_session: Session):
     car = db_session.query(Car).filter(Car.id == id).first()
     if not car:
